@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Countdown</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1e272e;
+            color: #d2dae2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .countdown-card {
+            background: #2c3e50;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h2 {
+            color: #0fbcf9;
+            margin-top: 0;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .time-blocks {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+        }
+        .block {
+            background: #1e272e;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            border: 1px solid #3d4a57;
+        }
+        .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #0fbcf9;
+            display: block;
+        }
+        .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #808e9b;
+            margin-top: 5px;
+        }
+        #expiredMsg {
+            display: none;
+            font-size: 28px;
+            color: #ff3f34;
+            font-weight: bold;
+            padding: 30px 0;
+            text-transform: uppercase;
+        }
+        .form-mockup {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #485460;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 15px;
+        }
+        button {
+            background: #0fbcf9;
+            color: #1e272e;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="countdown-card">
+        <h2>Tech Symposium Registration Closes In:</h2>
+        
+        <div class="time-blocks" id="timerGrid">
+            <div class="block">
+                <span class="number" id="days">00</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="block">
+                <span class="number" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="block">
+                <span class="number" id="minutes">00</span>
+                <span class="label">Mins</span>
+            </div>
+            <div class="block">
+                <span class="number" id="seconds">00</span>
+                <span class="label">Secs</span>
+            </div>
+        </div>
+
+        <div id="expiredMsg">Registration Closed</div>
+
+        <div class="form-mockup" id="registrationForm">
+            <input type="text" placeholder="Enter Full Name" id="regInput"><br>
+            <button id="regBtn">Proceed to Register</button>
+        </div>
+    </div>
+
+    <script>
+        // Set the date we're counting down to (e.g., 5 days from now for testing purposes)
+        // I am dynamically adding 5 days to the current date so it always works when you run it!
+        let eventDate = new Date();
+        eventDate.setDate(eventDate.getDate() + 5); 
+        let targetTime = eventDate.getTime();
+
+        // Update the count down every 1 second
+        let countdownInterval = setInterval(function() {
+
+            // Get today's date and time
+            let now = new Date().getTime();
+
+            // Find the distance between now and the target date
+            let distance = targetTime - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Output the result using DOM manipulation
+            document.getElementById("days").textContent = days < 10 ? '0' + days : days;
+            document.getElementById("hours").textContent = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").textContent = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").textContent = seconds < 10 ? '0' + seconds : seconds;
+
+            // If the count down is over, clear the interval and show "Registration Closed"
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                
+                // Hide the numbers and form, show the closed message
+                document.getElementById("timerGrid").style.display = "none";
+                document.getElementById("registrationForm").style.display = "none";
+                
+                let expiredText = document.getElementById("expiredMsg");
+                expiredText.style.display = "block";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
